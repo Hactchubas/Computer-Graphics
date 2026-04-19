@@ -1,0 +1,328 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a12;
+    color: #c8c8d0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+}
+
+/* Header */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #e0e0e8;
+}
+
+.header .back {
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+}
+
+.header .back:hover {
+    color: #999;
+}
+
+.header .separator {
+    color: #333;
+    font-size: 14px;
+}
+
+/* Status dot */
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f44336;
+    transition: background 0.3s;
+}
+
+.status-dot.connected {
+    background: #4caf50;
+}
+
+/* FPS counter */
+.fps {
+    font-size: 12px;
+    color: #555;
+    font-variant-numeric: tabular-nums;
+    margin-left: auto;
+}
+
+/* Canvas */
+canvas {
+    border: 1px solid #1a1a2a;
+    border-radius: 6px;
+    display: block;
+    image-rendering: pixelated;
+    background: #000;
+    width: min(80vh, 90vw);
+    height: min(80vh, 90vw);
+}
+
+/* Scene list (index) */
+.scene-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.scene-link {
+    display: block;
+    padding: 12px 20px;
+    background: #12121c;
+    border: 1px solid #1e1e2e;
+    border-radius: 6px;
+    color: #c8c8d0;
+    text-decoration: none;
+    font-size: 14px;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.scene-link:hover {
+    background: #1a1a2a;
+    border-color: #2a2a3a;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.controls label {
+    font-size: 13px;
+    color: #888;
+}
+
+.controls input[type="number"] {
+    width: 56px;
+    padding: 4px 6px;
+    background: #14141e;
+    border: 1px solid #2a2a3a;
+    border-radius: 4px;
+    color: #c8c8d0;
+    font-size: 13px;
+}
+
+.controls select {
+    padding: 5px 10px;
+    background: #14141e;
+    border: 1px solid #2a2a3a;
+    border-radius: 4px;
+    color: #c8c8d0;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button {
+    padding: 6px 16px;
+    background: #1e1e2e;
+    color: #c8c8d0;
+    border: 1px solid #2a2a3a;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+button:hover {
+    background: #2a2a3a;
+    border-color: #3a3a4a;
+}
+
+/* Info labels */
+.info {
+    font-size: 13px;
+    color: #888;
+    font-variant-numeric: tabular-nums;
+}
+
+.info.dim {
+    color: #444;
+    font-size: 12px;
+}
+
+/* Pipeline builder */
+.pipeline-builder {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.pipeline-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+}
+
+.pipeline-arrow {
+    color: #444;
+    font-size: 13px;
+}
+
+.pipeline-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 28px;
+}
+
+.chip {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #1e1e2e;
+    border: 1px solid #2a2a3a;
+    border-radius: 12px;
+    font-size: 12px;
+    color: #c8c8d0;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+}
+
+.chip:hover {
+    background: #3a1a1a;
+    border-color: #663333;
+}
+
+.pipeline-add {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* Pixel editor layout */
+.pixel-layout {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+.pixel-layout canvas {
+    width: auto !important;
+    height: auto !important;
+}
+
+/* Legend panel */
+.legend {
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.legend-section h2 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* Selected color */
+.selected-color {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+/* Palette buttons */
+.palette {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.palette-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #888;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.12s, border-color 0.12s;
+}
+
+.palette-btn:hover {
+    background: #1a1a2a;
+    border-color: #2a2a3a;
+}
+
+.palette-btn.active {
+    background: #1a1a2a;
+    border-color: #3a3a4a;
+    color: #c8c8d0;
+}
+
+.palette-btn .color-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+}
+
+.key-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #2a2a3a;
+    border-radius: 3px;
+    font-size: 11px;
+    color: #666;
+    font-family: monospace;
+    flex-shrink: 0;
+}
+
+/* Legend keys */
+.legend-keys {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    font-size: 12px;
+}
+
+.legend-keys dt {
+    color: #666;
+    font-weight: 600;
+}
+
+.legend-keys dd {
+    color: #888;
+}

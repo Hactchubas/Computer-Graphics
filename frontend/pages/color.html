@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cores - CG Learn</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/pages/index.html" class="back">CG Learn</a>
+        <span class="separator">/</span>
+        <h1>Conversao Ciclica de Cores</h1>
+        <div id="status" class="status-dot"></div>
+        <span id="fps" class="fps"></span>
+    </div>
+
+    <canvas id="canvas" width="600" height="600"></canvas>
+
+    <div class="controls">
+        <button id="play">Play</button>
+        <button id="step">Step</button>
+        <button id="reset">Reset</button>
+        <span class="info" id="iter">Iteracao 0</span>
+    </div>
+
+    <div class="pipeline-builder">
+        <span class="pipeline-label">RGB</span>
+        <span class="pipeline-arrow">→</span>
+        <div id="pipeline-chips" class="pipeline-chips"></div>
+        <span class="pipeline-arrow">→</span>
+        <span class="pipeline-label">RGB</span>
+    </div>
+
+    <div class="pipeline-add">
+        <button data-space="ycbcr">+ YCbCr</button>
+        <button data-space="hsv">+ HSV</button>
+        <button data-space="hsl">+ HSL</button>
+        <button data-space="cmyk">+ CMYK</button>
+    </div>
+
+    <script type="module" src="/src/scenes/color.js"></script>
+</body>
+</html>

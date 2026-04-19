@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixels - CG Learn</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/pages/index.html" class="back">CG Learn</a>
+        <span class="separator">/</span>
+        <h1>Editor de Pixels</h1>
+    </div>
+
+    <div class="pixel-layout">
+        <div id="sketch-container"><main></main></div>
+
+        <aside class="legend">
+            <section class="legend-section">
+                <h2>Cor selecionada</h2>
+                <div class="selected-color">
+                    <div id="color-preview" class="color-swatch"></div>
+                    <span id="color-label" class="info">rgb(230, 230, 240)</span>
+                </div>
+            </section>
+
+            <section class="legend-section">
+                <h2>Paleta</h2>
+                <div class="palette">
+                    <button class="palette-btn active" data-key="1" data-r="230" data-g="230" data-b="240">
+                        <span class="color-swatch" style="background:rgb(230,230,240)"></span>
+                        <span class="key-hint">1</span> Branco
+                    </button>
+                    <button class="palette-btn" data-key="2" data-r="255" data-g="60" data-b="60">
+                        <span class="color-swatch" style="background:rgb(255,60,60)"></span>
+                        <span class="key-hint">2</span> Vermelho
+                    </button>
+                    <button class="palette-btn" data-key="3" data-r="60" data-g="200" data-b="60">
+                        <span class="color-swatch" style="background:rgb(60,200,60)"></span>
+                        <span class="key-hint">3</span> Verde
+                    </button>
+                    <button class="palette-btn" data-key="4" data-r="60" data-g="100" data-b="255">
+                        <span class="color-swatch" style="background:rgb(60,100,255)"></span>
+                        <span class="key-hint">4</span> Azul
+                    </button>
+                    <button class="palette-btn" data-key="5" data-r="255" data-g="200" data-b="40">
+                        <span class="color-swatch" style="background:rgb(255,200,40)"></span>
+                        <span class="key-hint">5</span> Amarelo
+                    </button>
+                    <button class="palette-btn" data-key="6" data-r="200" data-g="60" data-b="255">
+                        <span class="color-swatch" style="background:rgb(200,60,255)"></span>
+                        <span class="key-hint">6</span> Roxo
+                    </button>
+                    <button class="palette-btn" data-key="7" data-r="12" data-g="12" data-b="20">
+                        <span class="color-swatch" style="background:rgb(12,12,20);border:1px solid #2a2a3a"></span>
+                        <span class="key-hint">7</span> Apagar
+                    </button>
+                </div>
+            </section>
+
+            <section class="legend-section">
+                <h2>Controles</h2>
+                <dl class="legend-keys">
+                    <dt>Clique esquerdo</dt><dd>Pintar pixel</dd>
+                    <dt>Arrastar</dt><dd>Pintar continuo</dd>
+                    <dt>Clique direito</dt><dd>Eyedropper (copiar cor)</dd>
+                    <dt>1 - 7</dt><dd>Trocar cor da paleta</dd>
+                    <dt>C</dt><dd>Limpar tudo</dd>
+                </dl>
+            </section>
+
+            <section class="legend-section">
+                <h2>Coordenada</h2>
+                <span class="info" id="coord"></span>
+            </section>
+        </aside>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.3/lib/p5.min.js"></script>
+    <script src="/src/scenes/pixel.js"></script>
+</body>
+</html>

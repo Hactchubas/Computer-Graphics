@@ -1,0 +1,9 @@
+services:
+  cg_learn:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - FRONTEND_DIR=./frontend
