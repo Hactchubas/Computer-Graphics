@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cena - CG Learn</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+    <div class="header">
+        <a href="/pages/index.html" class="back">CG Learn</a>
+        <span class="separator">/</span>
+        <h1>Cena — Portfólio A</h1>
+        <div id="status" class="status-dot"></div>
+        <span id="fps" class="fps">0 fps</span>
+    </div>
+
+    <div class="editor-layout">
+        <div class="editor-stage">
+            <div id="statusPill" class="status-pill">crie um canvas para começar</div>
+            <canvas id="canvas" class="editor-canvas fit" width="600" height="600"></canvas>
+            <span id="coord" class="info dim coord-strip"></span>
+        </div>
+
+        <aside class="editor-sidebar">
+
+            <section class="sidebar-section">
+                <h2>Canvas</h2>
+                <div class="field-row">
+                    <label>W <input id="canvasW" type="number" value="100" min="1" max="500"></label>
+                    <label>H <input id="canvasH" type="number" value="100" min="1" max="500"></label>
+                </div>
+                <div class="field-row">
+                    <label class="grow">Fundo
+                        <input id="bgColor" type="color" value="#0c0c14">
+                    </label>
+                </div>
+                <div class="btn-row">
+                    <button id="initBtn" class="btn primary">Criar canvas</button>
+                    <button id="clearBtn" class="btn">Limpar</button>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Ferramenta</h2>
+                <div class="tool-bar">
+                    <button class="tool-btn active" data-tool="line" title="Linha (L)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <line x1="4" y1="20" x2="20" y2="4"/>
+                            <circle cx="4" cy="20" r="2" fill="currentColor"/>
+                            <circle cx="20" cy="4" r="2" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="rectangle" title="Retângulo (R)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="4" y="6" width="16" height="12" rx="1"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="circle" title="Círculo (C)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="8"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="ellipse" title="Elipse (E)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="12" rx="9" ry="6"/>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <section class="sidebar-section" id="optionsSection">
+                <h2 id="optionsTitle">Algoritmo</h2>
+                <div id="optionsRadios" class="radio-group"></div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Cor</h2>
+                <div class="color-row">
+                    <input id="fgColor" type="color" value="#e6e6f0">
+                    <span id="fgLabel" class="info">rgb(230, 230, 240)</span>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Atalhos</h2>
+                <dl class="legend-keys">
+                    <dt>Arrastar</dt><dd>Desenhar primitiva</dd>
+                    <dt>Esc</dt><dd>Cancelar arrasto</dd>
+                    <dt>L</dt><dd>Linha</dd>
+                    <dt>R</dt><dd>Retângulo</dd>
+                    <dt>C</dt><dd>Círculo</dd>
+                    <dt>E</dt><dd>Elipse</dd>
+                </dl>
+            </section>
+        </aside>
+    </div>
+
+    <script type="module" src="/src/scenes/scene.js"></script>
+</body>
+</html>

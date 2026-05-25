@@ -5,12 +5,18 @@ export class Renderer {
         this.texture = texture;
         this.quadBuffer = quadBuffer;
         this.canvas = gl.canvas;
-        this.gridSize = 0;
+        this.gridW = 0;
+        this.gridH = 0;
         this.gridUniformLoc = gl.getUniformLocation(program, 'u_grid_size');
     }
 
-    setGridSize(size) {
-        this.gridSize = size;
+    /**
+     * Define o tamanho lógico do grid para o overlay de linhas no shader.
+     * Aceita 1 arg (quadrado) ou 2 args (W x H).
+     */
+    setGridSize(w, h = null) {
+        this.gridW = w;
+        this.gridH = h === null ? w : h;
     }
 
     render(frame) {
@@ -57,7 +63,7 @@ export class Renderer {
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.useProgram(this.program);
         if (this.gridUniformLoc !== null) {
-            gl.uniform1f(this.gridUniformLoc, this.gridSize);
+            gl.uniform2f(this.gridUniformLoc, this.gridW, this.gridH);
         }
         this.quadBuffer.bind();
         this.texture.bind(0);

@@ -2,6 +2,7 @@ use base64::{engine::general_purpose::STANDARD, Engine as _};
 
 /// Framebuffer RGBA em software — buffer linear de pixels.
 /// Usado para rasterização CPU (algoritmos clássicos).
+#[derive(Clone)]
 pub struct Framebuffer {
     pub width: u32,
     pub height: u32,
@@ -19,6 +20,20 @@ impl Framebuffer {
 
     pub fn clear(&mut self) {
         self.data.fill(0);
+    }
+
+    pub fn clear_with(&mut self, color: [u8; 4]) {
+        for chunk in self.data.chunks_exact_mut(4) {
+            chunk.copy_from_slice(&color);
+        }
+    }
+
+    pub fn width(&self) -> u32 {
+        self.width
+    }
+
+    pub fn height(&self) -> u32 {
+        self.height
     }
 
     pub fn set_pixel(&mut self, x: u32, y: u32, color: [u8; 4]) {
