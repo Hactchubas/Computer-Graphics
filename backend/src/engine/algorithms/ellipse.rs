@@ -8,16 +8,6 @@ fn plot(fb: &mut Framebuffer, x: i32, y: i32, color: [u8; 4]) {
 }
 
 /// Plota os 4 pontos simétricos da elipse centrada em (cx, cy).
-///
-/// **Conceito:** A elipse tem simetria 4-vias (não 8 como o círculo, porque
-/// rx ≠ ry quebra a simetria diagonal). Calcule (x, y) em um quadrante e
-/// reflita nos 4 quadrantes.
-///
-/// **Pseudocódigo:**
-/// - plote (cx + x, cy + y)
-/// - plote (cx - x, cy + y)
-/// - plote (cx + x, cy - y)
-/// - plote (cx - x, cy - y)
 pub fn plot_4(fb: &mut Framebuffer, cx: i32, cy: i32, x: i32, y: i32, color: [u8; 4]) {
     plot(fb, cx + x, cy + y, color);
     plot(fb, cx - x, cy + y, color);
@@ -26,19 +16,6 @@ pub fn plot_4(fb: &mut Framebuffer, cx: i32, cy: i32, x: i32, y: i32, color: [u8
 }
 
 /// Algoritmo geral (paramétrico): amostragem por cos/sin da elipse.
-///
-/// **Conceito-chave:** Parametrize x = cx + rx·cos(θ), y = cy + ry·sin(θ).
-/// Passo angular Δθ ≈ 1 / max(rx, ry) garante que entre amostras o arco
-/// percorrido seja ≤ 1 pixel. Por simetria 4-vias, basta varrer θ de 0 até π/2.
-///
-/// **Pseudocódigo:**
-/// 1. Se rx ≤ 0 ou ry ≤ 0, plote (cx, cy) e retorne.
-/// 2. step = 1.0 / max(rx, ry).
-/// 3. limit = π/2.
-/// 4. Para θ de 0 até limit (com tolerância step/2):
-///        x = round(rx · cos(θ))
-///        y = round(ry · sin(θ))
-///        plot_4(fb, cx, cy, x, y, color)
 pub fn ellipse_general(fb: &mut Framebuffer, cx: i32, cy: i32, rx: i32, ry: i32, color: [u8; 4]) {
     if rx <= 0 || ry <= 0 {
         plot(fb, cx, cy, color);
@@ -60,41 +37,6 @@ pub fn ellipse_general(fb: &mut Framebuffer, cx: i32, cy: i32, rx: i32, ry: i32,
 }
 
 /// Midpoint Bresenham para elipse — divide o primeiro quadrante em 2 regiões.
-///
-/// **Conceito-chave:** No primeiro quadrante, a tangente da elipse muda de
-/// direção predominantemente vertical (Região I, perto do polo norte) para
-/// horizontal (Região II, perto do polo leste). O critério de troca é
-/// quando a derivada implícita passa de |dy/dx| < 1 para > 1:
-///     2·ry²·x  ≥  2·rx²·y
-///
-/// **Notação:** rx² = a, ry² = b para enxugar.
-///
-/// **Pseudocódigo (Região I — parte de cima):**
-/// 1. x = 0; y = ry.
-/// 2. d1 = ry² - rx²·ry + 0.25·rx²
-///         (forma inteira: d1 = ry² - rx²·ry + rx²/4 — pode usar f64)
-/// 3. Enquanto 2·ry²·x < 2·rx²·y:
-///        plot_4(fb, cx, cy, x, y, color)
-///        se d1 < 0:
-///             d1 += ry²·(2x + 3)
-///        senão:
-///             d1 += ry²·(2x + 3) + rx²·(-2y + 2)
-///             y -= 1
-///        x += 1
-///
-/// **Pseudocódigo (Região II — parte da direita):**
-/// 4. d2 = ry²·(x + 0.5)² + rx²·(y - 1)² - rx²·ry²
-/// 5. Enquanto y ≥ 0:
-///        plot_4(fb, cx, cy, x, y, color)
-///        se d2 > 0:
-///             d2 += rx²·(-2y + 3)
-///        senão:
-///             d2 += ry²·(2x + 2) + rx²·(-2y + 3)
-///             x += 1
-///        y -= 1
-///
-/// **Dica:** use f64 nas variáveis de decisão para evitar overflow com raios
-/// grandes; as variáveis x, y permanecem i32.
 pub fn ellipse_bresenham(fb: &mut Framebuffer, cx: i32, cy: i32, rx: i32, ry: i32, color: [u8; 4]) {
     if rx <= 0 || ry <= 0 {
         plot(fb, cx, cy, color);

@@ -1,7 +1,7 @@
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
 use axum::response::IntoResponse;
 
-use crate::engine::algorithms::{circle, color, ellipse, line, rectangle};
+use crate::engine::algorithms::{circle, color, ellipse, floodfill, line, rectangle, scan_line};
 use crate::engine::framebuffer::Framebuffer;
 use crate::engine::scene::Frame;
 use crate::transport::protocol;
@@ -49,6 +49,9 @@ fn process_message(text: &str, state: &mut State) -> Option<String> {
         "canvas_draw_rectangle" => handle_canvas_draw_rectangle(&input.params, state)?,
         "canvas_draw_circle" => handle_canvas_draw_circle(&input.params, state)?,
         "canvas_draw_ellipse" => handle_canvas_draw_ellipse(&input.params, state)?,
+        "canvas_flood_fill" => handle_canvas_flood_fill(&input.params, state)?,
+        "canvas_scan_line" => handle_canvas_scan_line(&input.params, state)?,
+        "canvas_draw_polygon" => handle_canvas_draw_polygon(&input.params, state)?,
 
         _ => {
             tracing::warn!("Unknown action: {}", input.action);
@@ -263,5 +266,70 @@ fn handle_canvas_draw_ellipse(params: &serde_json::Value, state: &mut State) -> 
     draw_on_canvas(state, preview, |fb| match algorithm.as_str() {
         "general" => ellipse::ellipse_general(fb, cx, cy, rx, ry, color),
         _ => ellipse::ellipse_bresenham(fb, cx, cy, rx, ry, color),
+    })
+}
+
+// ─── Portfólio B: Flood Fill & Scan Line ─────────────────────────────
+
+fn parse_vertices(v: &serde_json::Value) -> Vec<(i32, i32)> {
+    v.as_array()
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|p| {
+                    let pair = p.as_array()?;
+                    let x = pair.first()?.as_i64()? as i32;
+                    let y = pair.get(1)?.as_i64()? as i32;
+                    Some((x, y))
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn handle_canvas_flood_fill(params: &serde_json::Value, state: &mut State) -> Option<Frame> {
+    let algorithm = params["algorithm"].as_str().unwrap_or("iterative").to_string();
+    let x = params["x"].as_i64().unwrap_or(0) as i32;
+    let y = params["y"].as_i64().unwrap_or(0) as i32;
+    let color = parse_color(&params["color"]);
+    let preview = params["preview"].as_bool().unwrap_or(false);
+
+    draw_on_canvas(state, preview, |fb| match algorithm.as_str() {
+        "recursive" => floodfill::flood_fill_recursive(fb, x, y, color),
+        _ => floodfill::flood_fill_iterative(fb, x, y, color),
+    })
+}
+
+fn handle_canvas_scan_line(params: &serde_json::Value, state: &mut State) -> Option<Frame> {
+    let vertices = parse_vertices(&params["vertices"]);
+    let color = parse_color(&params["color"]);
+    let preview = params["preview"].as_bool().unwrap_or(false);
+
+    draw_on_canvas(state, preview, |fb| {
+        scan_line::scan_line(fb, &vertices, color);
+    })
+}
+
+/// Desenha apenas as arestas do polígono (sem preenchimento) usando
+/// Bresenham. Usado pelo frontend pra mostrar o polígono em construção.
+fn handle_canvas_draw_polygon(params: &serde_json::Value, state: &mut State) -> Option<Frame> {
+    let vertices = parse_vertices(&params["vertices"]);
+    let color = parse_color(&params["color"]);
+    let close = params["close"].as_bool().unwrap_or(false);
+    let preview = params["preview"].as_bool().unwrap_or(true);
+
+    draw_on_canvas(state, preview, |fb| {
+        if vertices.len() < 2 {
+            return;
+        }
+        for win in vertices.windows(2) {
+            let (x0, y0) = win[0];
+            let (x1, y1) = win[1];
+            line::draw_bresenham(fb, x0, y0, x1, y1, color);
+        }
+        if close && vertices.len() >= 3 {
+            let (x0, y0) = *vertices.last().unwrap();
+            let (x1, y1) = vertices[0];
+            line::draw_bresenham(fb, x0, y0, x1, y1, color);
+        }
     })
 }

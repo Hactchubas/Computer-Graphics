@@ -4,13 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cena - CG Learn</title>
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/main.css?v=3">
 </head>
 <body>
     <div class="header">
         <a href="/pages/index.html" class="back">CG Learn</a>
         <span class="separator">/</span>
-        <h1>Cena — Portfólio A</h1>
+        <h1>Cena — Portfólios A + B</h1>
         <div id="status" class="status-dot"></div>
         <span id="fps" class="fps">0 fps</span>
     </div>
@@ -36,8 +39,8 @@
                     </label>
                 </div>
                 <div class="btn-row">
-                    <button id="initBtn" class="btn primary">Criar canvas</button>
-                    <button id="clearBtn" class="btn">Limpar</button>
+                    <button id="initBtn" class="btn" type="button">Criar canvas</button>
+                    <button id="clearBtn" class="btn" type="button">Limpar</button>
                 </div>
             </section>
 
@@ -66,6 +69,18 @@
                             <ellipse cx="12" cy="12" rx="9" ry="6"/>
                         </svg>
                     </button>
+                    <button class="tool-btn" data-tool="flood" title="Balde / Flood Fill (F)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <path d="M5 11 L12 4 L19 11 L12 18 Z" fill="currentColor" fill-opacity="0.25"/>
+                            <path d="M12 18 L17 22"/>
+                            <circle cx="20" cy="15" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="tool-btn" data-tool="polygon" title="Polígono / Scan Line (P)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+                            <polygon points="12,3 21,9 18,20 6,20 3,9" fill="currentColor" fill-opacity="0.2"/>
+                        </svg>
+                    </button>
                 </div>
             </section>
 
@@ -85,12 +100,16 @@
             <section class="sidebar-section">
                 <h2>Atalhos</h2>
                 <dl class="legend-keys">
-                    <dt>Arrastar</dt><dd>Desenhar primitiva</dd>
-                    <dt>Esc</dt><dd>Cancelar arrasto</dd>
+                    <dt>Arrastar</dt><dd>Linha/Ret/Círc/Elip</dd>
+                    <dt>Clique</dt><dd>Balde / vértice polígono</dd>
+                    <dt>Direito</dt><dd>Fechar polígono</dd>
+                    <dt>Esc</dt><dd>Cancelar</dd>
                     <dt>L</dt><dd>Linha</dd>
                     <dt>R</dt><dd>Retângulo</dd>
                     <dt>C</dt><dd>Círculo</dd>
                     <dt>E</dt><dd>Elipse</dd>
+                    <dt>F</dt><dd>Balde (flood fill)</dd>
+                    <dt>P</dt><dd>Polígono (scan line)</dd>
                 </dl>
             </section>
         </aside>
