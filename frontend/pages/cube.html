@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubo Colorido - CG Learn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/main.css?v=3">
+</head>
+<body>
+    <div class="header">
+        <a href="/pages/index.html" class="back">CG Learn</a>
+        <span class="separator">/</span>
+        <h1>Cubo Colorido — Portfólio C</h1>
+        <span id="fps" class="fps">0 fps</span>
+    </div>
+
+    <div class="editor-layout">
+        <div class="editor-stage">
+            <canvas id="canvas" class="editor-canvas fit" width="720" height="720"></canvas>
+            <span id="coord" class="info dim coord-strip"></span>
+        </div>
+
+        <aside class="editor-sidebar">
+            <section class="sidebar-section">
+                <h2>Projeção</h2>
+                <div class="radio-group" id="projectionRadios">
+                    <label class="checked"><input type="radio" name="projection" value="perspective" checked> Perspectiva</label>
+                    <label><input type="radio" name="projection" value="ortho"> Ortográfica</label>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-head"><span>FOV</span><span class="value" id="fovValue">45°</span></div>
+                    <input id="fovSlider" type="range" min="20" max="120" value="45">
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Câmera</h2>
+                <div class="btn-row">
+                    <button id="resetCamBtn" class="btn" type="button">Resetar câmera</button>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-head"><span>Zoom mínimo</span><span class="value" id="zoomMinValue">1.5</span></div>
+                    <input id="zoomMinSlider" type="range" min="0.1" max="5" step="0.1" value="1.5">
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Depth test</h2>
+                <div class="radio-group" id="depthRadios">
+                    <label class="checked"><input type="radio" name="depth" value="on" checked> On</label>
+                    <label><input type="radio" name="depth" value="off"> Off</label>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Culling</h2>
+                <div class="radio-group" id="cullRadios">
+                    <label><input type="radio" name="cull" value="off"> Off</label>
+                    <label class="checked"><input type="radio" name="cull" value="back" checked> Back faces</label>
+                    <label><input type="radio" name="cull" value="front"> Front faces</label>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Cubo</h2>
+                <div class="slider-row">
+                    <div class="slider-head"><span>Escala</span><span class="value" id="scaleValue">1.0×</span></div>
+                    <input id="scaleSlider" type="range" min="0.2" max="3" step="0.1" value="1">
+                </div>
+                <div class="btn-row" style="margin-top: 14px;">
+                    <button id="autoRotateBtn" class="btn" type="button">Auto-girar: off</button>
+                </div>
+                <div class="slider-row">
+                    <div class="slider-head"><span>Velocidade</span><span class="value" id="speedValue">1.0×</span></div>
+                    <input id="speedSlider" type="range" min="0.1" max="5" step="0.1" value="1">
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Fundo</h2>
+                <div class="color-row">
+                    <input id="bgColor" type="color" value="#080812">
+                    <span id="bgLabel" class="info">rgb(8, 8, 18)</span>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h2>Atalhos</h2>
+                <dl class="legend-keys">
+                    <dt>Arrastar</dt><dd>Orbitar câmera</dd>
+                    <dt>Shift + arrastar</dt><dd>Rotacionar cubo</dd>
+                    <dt>Scroll</dt><dd>Zoom in/out</dd>
+                </dl>
+            </section>
+        </aside>
+    </div>
+
+    <script src="/vendor/gl-matrix/dist/gl-matrix.js"></script>
+    <script type="module" src="/src/scenes/cube.js"></script>
+</body>
+</html>

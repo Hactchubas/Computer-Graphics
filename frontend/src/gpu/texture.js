@@ -1,7 +1,3 @@
-/**
- * Gerenciamento de textura RGBA para framebuffer.
- * Usa NEAREST filtering para visualização pixel-perfect.
- */
 export class Texture {
     constructor(gl) {
         this.gl = gl;
